@@ -1,0 +1,50 @@
+[package]
+version = "0.1.0"
+title = "Infineon PSOC4-Cap-5x5"
+description = "Infineon PSOC4-Cap-5x5 fingertip tactile sensor for Isaac Sim: pressure map, contact forces and 5 x 5 taxel counts, simulated with Newton hydroelastic contacts."
+category = "Simulation"
+authors = ["Infineon Technologies AG"]
+repository = "https://github.com/Infineon/omniverse-extensions"
+feature = true
+keywords = ["isaac", "infineon", "newton", "hydroelastic", "tactile", "sensor", "fingertip", "simulation"]
+readme = "README.md"
+changelog = "CHANGELOG.md"
+icon = "data/icon.png"
+preview_image = "data/preview.png"
+
+[dependencies]
+# Sensor model, test scene and window, released together with this extension.
+"ifx.sensor.tactile.core" = { version = "0.1.0", exact = true }
+# Franka demo: the Franka Panda, its RMPflow motion and Isaac Sim's pick-and-place state machine.
+"isaacsim.robot_motion.cumotion" = {}
+"isaacsim.robot_motion.examples" = {}
+"isaacsim.robot_motion.experimental.motion_generation" = {}
+
+[[python.module]]
+name = "ifx_sensor_tactile_psoc4_cap_5x5"
+
+[settings.exts."ifx.sensor.tactile.psoc4_cap_5x5"]
+enableTestObjectControls = true
+showTactilePreview = true
+# Draw the hydroelastic contact surface in the viewport (debug-draw wireframe).
+showContactSurface = false
+# Draw it as a viewport overlay (visible through the pad and objects) rather than in place.
+contactSurfaceOnTop = true
+previewHeight = 240
+# Preview color scale limit [Pa].
+previewMaxPressure = 10000.0
+# Taxel preview color scale limit [diff counts: counts minus the idle counts].
+previewMaxCounts = 500.0
+# Draw the taxels over a top view of the sensor.
+showTaxelBackground = true
+# Tactile grid cell size [m]; matches the pad SDF voxel size of the sensor asset.
+tactileCellSize = 0.0001
+# Test objects: edge length / diameter [m], mass [kg], hydroelastic modulus [Pa/m], friction coefficient.
+testObjectSize = 0.005
+defaultTestObjectMass = 0.01
+testObjectStiffness = 1.0e12
+testObjectFriction = 1.0
+# Franka demo: taxel color scale limit [diff counts].
+frankaMaxCounts = 3000.0
+# Folder of exported previews and frames.
+capturesDir = "${data}/ifx.sensor.tactile.psoc4_cap_5x5/captures"

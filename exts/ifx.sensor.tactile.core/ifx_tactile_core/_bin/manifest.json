@@ -1,0 +1,14 @@
+{
+  "warp": "1.16.0",
+  "archs": [
+    86,
+    89,
+    120,
+    121
+  ],
+  "modules": [
+    "ifx_tactile_core.kernels.contact",
+    "ifx_tactile_core.kernels.tactile"
+  ],
+  "sources": "9c0392abd464dfcbdc29396ad28949581dbd1d6150a6290b91c9744dbbab84fb"
+}

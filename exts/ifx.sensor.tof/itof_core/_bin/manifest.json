@@ -1,0 +1,15 @@
+{
+  "warp": "1.17.0",
+  "archs": [
+    86,
+    89,
+    120,
+    121
+  ],
+  "modules": [
+    "itof_core.kernels",
+    "itof_core.postproc",
+    "ifx_sensor_tof.transient.kernels"
+  ],
+  "sources": "d914142fccd208949b8c9f2e6987af5e7b0c4f5f85cd326e871c9034ee47109e"
+}

@@ -1,0 +1,31 @@
+[package]
+# Pre-releases (X.Y.Z-rc.N) stage on ifx-omniverse develop; a clean X.Y.Z is a public release.
+version = "0.1.0"
+title = "IFX ToF Sensor"
+description = "Simulated Infineon indirect Time-of-Flight cameras: spawn any number into a live Isaac Sim scene and get depth, amplitude and grayscale from a full GPU sensor model."
+category = "Simulation"
+authors = ["Infineon Technologies AG"]
+repository = "https://github.com/Infineon/omniverse-extensions"
+feature = true
+keywords = ["isaac", "infineon", "tof", "itof", "depth", "sensor", "camera"]
+readme = "README.md"
+changelog = "CHANGELOG.md"
+icon = "data/logo.png"
+preview_image = "data/preview.png"
+
+[dependencies]
+"omni.kit.uiapp" = {}
+"omni.kit.actions.core" = {}
+"omni.kit.menu.utils" = {}
+"omni.replicator.core" = {}
+# The precompiled sensor model only loads with the Warp it was built with (Isaac Sim 6.2).
+"omni.warp.core" = { version = "~1.17" }
+"isaacsim.sensors.experimental.rtx" = {}
+"isaacsim.gui.components" = {}
+
+[[python.module]]
+name = "ifx_sensor_tof"
+
+# Sensor-model package, imported by the extension as a top-level `itof_core`.
+[[python.module]]
+name = "itof_core"

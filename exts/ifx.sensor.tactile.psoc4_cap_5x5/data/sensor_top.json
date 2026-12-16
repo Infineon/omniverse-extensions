@@ -1,0 +1,12 @@
+{
+  "image": "sensor_top.png",
+  "pixels_per_mm": 40,
+  "center_mm": [
+    0.0,
+    0.0
+  ],
+  "size_px": [
+    640,
+    640
+  ]
+}

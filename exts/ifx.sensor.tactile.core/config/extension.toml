@@ -1,0 +1,37 @@
+[package]
+version = "0.1.0"
+title = "IFX Tactile Sensor Core"
+description = "Sensor model, test scene and UI of the Infineon hydroelastic tactile sensor simulation for Isaac Sim (Newton)."
+category = "Simulation"
+authors = ["Infineon Technologies AG"]
+repository = "https://github.com/Infineon/omniverse-extensions"
+keywords = ["isaac", "infineon", "newton", "hydroelastic", "tactile", "sensor", "simulation"]
+readme = "README.md"
+changelog = "CHANGELOG.md"
+icon = "data/icon.png"
+preview_image = "data/preview.png"
+
+[dependencies]
+"isaacsim.core.experimental.utils" = {}
+"isaacsim.core.simulation_manager" = {}
+"isaacsim.gui.components" = {}
+"isaacsim.physics.newton" = {}
+"isaacsim.physics.newton.tensors" = {}  # Tensor backend for the simulation view SimulationManager creates on play.
+"isaacsim.storage.native" = {}  # Assets root for the library test objects.
+"isaacsim.util.debug_draw" = {}
+"omni.kit.actions.core" = {}
+"omni.kit.menu.utils" = {}
+"omni.kit.viewport.utility" = {}
+"omni.timeline" = {}
+"omni.ui" = {}
+"omni.ui.scene" = {}
+# The kernel binaries are compiled for this Warp release (Isaac Sim 6.1); Kit rejects other Isaac Sim releases.
+"omni.warp.core" = { version = "~1.16" }
+
+# Sensor model, also usable without any UI.
+[[python.module]]
+name = "ifx_tactile_core"
+
+# Test scene, USD authoring and window, opened by the sensor extension.
+[[python.module]]
+name = "ifx_tactile_kit"
